@@ -126,7 +126,8 @@ The Supabase project currently linked in `assets/js/config.js` is already set up
 2. Open **SQL Editor** and run the whole of `supabase/schema.sql`.
    It creates the tables, helper functions, triggers, RPCs and all Row Level Security policies.
 3. In a new query, run the whole of `supabase/seed.sql`.
-   It inserts the demo catalogue. Products, cultures and matches are looked up by slug/name, so the script does not depend on specific numeric IDs.
+   It inserts the demo catalogue with every product pointing at its real photo in `assets/img/products/real/`. Products, cultures and matches are looked up by slug/name, so the script does not depend on specific numeric IDs.
+   If you seeded an older copy of the database (the one using `assets/img/products/*.svg` drawings), run `supabase/update_product_images.sql` once to switch all 25 products to the real photos.
 4. Go to **Authentication → Sign In / Providers → Email** and:
    - switch **Enable Email provider** ON,
    - switch **Allow new users to sign up** ON (without this, sign-up fails with `422 Signups not allowed for this instance`),

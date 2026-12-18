@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Hamro Poshak</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/site/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-side" id="admin-side"></aside>
+
+    <main class="admin-main">
+      <div class="admin-top">
+        <div>
+          <h1>Dashboard</h1>
+          <p id="dashboard-date">Welcome back — here is what is happening at Hamro Poshak today.</p>
+        </div>
+        <div class="admin-user" id="admin-user"></div>
+      </div>
+
+      <div id="dashboard-root">
+        <div class="loader"><span class="spinner"></span> Loading dashboard…</div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/vendor/supabase.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/admin-common.js"></script>
+  <script src="../assets/js/admin-dashboard.js"></script>
+</body>
+</html>

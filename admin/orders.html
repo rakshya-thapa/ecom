@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders — Admin — Hamro Poshak</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/site/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-side" id="admin-side"></aside>
+
+    <main class="admin-main">
+      <div class="admin-top">
+        <div>
+          <h1>Orders</h1>
+          <p>Review Cash on Delivery orders, read tailoring measurements and move each order through delivery.</p>
+        </div>
+        <div class="admin-user" id="admin-user"></div>
+      </div>
+
+      <div class="admin-toolbar">
+        <div class="flex gap-1 wrap" style="flex:1">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="search" id="o-search" placeholder="Search order code, customer, phone or city…">
+          </div>
+          <select id="o-status"><option value="">All statuses</option></select>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <h2 id="orders-count">Orders</h2>
+          <span class="small muted">Tip: open an order to see measurements and full delivery details.</span>
+        </div>
+        <div class="table-wrap" id="orders-table">
+          <div class="loader"><span class="spinner"></span> Loading orders…</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/vendor/supabase.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/admin-common.js"></script>
+  <script src="../assets/js/admin-orders.js"></script>
+</body>
+</html>

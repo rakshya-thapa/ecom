@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In — Hamro Poshak</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/site/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="login">
+  <div id="site-header"></div>
+
+  <main class="page-main" style="padding-top:34px">
+    <div class="container">
+      <div class="auth-wrap">
+        <div class="auth-side">
+          <img src="assets/img/site/hero.svg" alt="Nepali traditional dress illustration">
+          <div class="auth-side-content">
+            <span class="badge badge-dark" style="border-color:#f3e0c8;color:#fff8ef">Hamro Poshak</span>
+          </div>
+          <div class="quote">
+            <span class="np">आफ्नो पहिरन, आफ्नो पहिचान।</span>
+            <small>Your outfit, your identity. Log in to track orders and place Cash on Delivery purchases.</small>
+          </div>
+        </div>
+
+        <form class="auth-form" id="login-form" novalidate>
+          <span class="eyebrow">Welcome back</span>
+          <h2>Log in to your account</h2>
+          <p class="sub">Track your orders and check out faster.</p>
+
+          <div id="auth-message" class="form-error hidden"></div>
+
+          <div class="field">
+            <label for="login-email">Email address</label>
+            <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Your password" autocomplete="current-password" required>
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-block" id="login-btn" type="submit">Log In</button>
+
+          <p class="switch">New to Hamro Poshak? <a href="register.html">Create an account</a></p>
+
+          <div class="demo-note">
+            <b>Demo customer account:</b> sita@example.com · Sita@12345<br>
+            <b>Demo admin account:</b> admin@hamroposhak.com · Admin@12345
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/vendor/supabase.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

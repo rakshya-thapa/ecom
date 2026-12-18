@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product — Hamro Poshak</title>
+  <meta name="description" content="View product details, cultural background and matching jewelry on Hamro Poshak.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/site/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="page-main">
+    <div class="container" style="padding-top:28px">
+      <div class="breadcrumb" id="breadcrumb">
+        <a href="index.html">Home</a> <span>/</span> <a href="shop.html">Shop</a> <span>/</span> <span id="crumb-name">Product</span>
+      </div>
+
+      <div id="product-root">
+        <div class="loader"><span class="spinner"></span> Loading product…</div>
+      </div>
+
+      <!-- Complete the Look is rendered here by product.js -->
+      <section id="complete-look-root"></section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/vendor/supabase.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/product.js"></script>
+</body>
+</html>

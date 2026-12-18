@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — Hamro Poshak</title>
+  <meta name="description" content="Browse Nepali traditional dresses and matching jewelry by culture, category and occasion.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/site/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <div class="page-hero">
+    <div class="container">
+      <span class="eyebrow">The Collection</span>
+      <h1 id="shop-title">Shop Traditional Wear</h1>
+      <p>Traditional dresses and matching jewelry from across Nepal — search, filter by culture or occasion, and build your complete look.</p>
+    </div>
+  </div>
+
+  <main class="page-main">
+    <div class="container">
+      <div class="shop-layout">
+        <!-- ============ FILTERS ============ -->
+        <aside class="filter-card" id="filter-card">
+          <h3>Filters <button class="btn-link small" id="clear-filters" type="button" style="font-size:.8rem">Clear all</button></h3>
+
+          <div class="filter-group">
+            <label class="title" for="f-search">Search</label>
+            <input class="input" type="search" id="f-search" placeholder="e.g. gunyo cholo, tilhari">
+          </div>
+
+          <div class="filter-group">
+            <label class="title">Product type</label>
+            <div class="type-tabs" id="type-tabs">
+              <button class="type-tab active" type="button" data-type="">All</button>
+              <button class="type-tab" type="button" data-type="dress">Dresses</button>
+              <button class="type-tab" type="button" data-type="jewelry">Jewelry</button>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label class="title" for="f-culture">Culture</label>
+            <select id="f-culture"><option value="">All cultures</option></select>
+          </div>
+
+          <div class="filter-group">
+            <label class="title" for="f-category">Category</label>
+            <select id="f-category"><option value="">All categories</option></select>
+          </div>
+
+          <div class="filter-group">
+            <label class="title" for="f-occasion">Occasion</label>
+            <select id="f-occasion"><option value="">All occasions</option></select>
+          </div>
+
+          <div class="filter-group">
+            <label class="title" for="f-price">Price range</label>
+            <select id="f-price">
+              <option value="">Any price</option>
+              <option value="0-1500">Under Rs. 1,500</option>
+              <option value="1500-3000">Rs. 1,500 – Rs. 3,000</option>
+              <option value="3000-5000">Rs. 3,000 – Rs. 5,000</option>
+              <option value="5000-">Rs. 5,000 &amp; above</option>
+            </select>
+          </div>
+        </aside>
+
+        <!-- ============ PRODUCTS ============ -->
+        <section>
+          <div class="shop-toolbar">
+            <span class="result-count" id="result-count">Loading products…</span>
+            <div class="flex gap-1 items-center wrap">
+              <button class="btn btn-sm btn-outline filter-toggle-mobile" id="filter-toggle" type="button">☰ Filters</button>
+              <select id="f-sort" aria-label="Sort products">
+                <option value="featured">Sort: Featured first</option>
+                <option value="newest">Newest first</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="active-filters" id="active-filters"></div>
+
+          <div class="product-grid cols-3" id="shop-grid">
+            <div class="loader"><span class="spinner"></span> Loading products…</div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/vendor/supabase.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/shop.js"></script>
+</body>
+</html>

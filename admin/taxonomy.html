@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categories &amp; Cultures — Admin — Hamro Poshak</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/site/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-side" id="admin-side"></aside>
+
+    <main class="admin-main">
+      <div class="admin-top">
+        <div>
+          <h1>Categories &amp; Cultures</h1>
+          <p>Organise the catalogue by category (dress or jewelry), cultural community and festival occasion.</p>
+        </div>
+        <div class="admin-user" id="admin-user"></div>
+      </div>
+
+      <div class="tax-tabs" id="tax-tabs" role="tablist">
+        <button class="tax-tab active" type="button" data-tab="categories">Categories</button>
+        <button class="tax-tab" type="button" data-tab="cultures">Cultures</button>
+        <button class="tax-tab" type="button" data-tab="occasions">Occasions</button>
+      </div>
+
+      <div class="admin-grid">
+        <div>
+          <div class="admin-card">
+            <div class="admin-card-head">
+              <h2 id="tax-table-title">Categories</h2>
+              <span class="small muted" id="tax-table-note"></span>
+            </div>
+            <div class="table-wrap" id="tax-table">
+              <div class="loader"><span class="spinner"></span> Loading…</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="admin-card" id="tax-form-card">
+            <div class="admin-card-head">
+              <h2 id="tax-form-title">Add Category</h2>
+              <span class="small muted" id="tax-form-mode">New</span>
+            </div>
+            <form id="tax-form" novalidate></form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/vendor/supabase.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/admin-common.js"></script>
+  <script src="../assets/js/admin-taxonomy.js"></script>
+</body>
+</html>

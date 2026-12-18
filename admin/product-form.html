@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add / Edit Product — Admin — Hamro Poshak</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/site/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-side" id="admin-side"></aside>
+
+    <main class="admin-main">
+      <div class="admin-top">
+        <div>
+          <h1 id="form-title">Add New Product</h1>
+          <p id="form-sub">Fill in the product details below. Fields marked * are required.</p>
+        </div>
+        <div class="admin-user" id="admin-user"></div>
+      </div>
+
+      <form class="form-card" id="product-form" novalidate>
+        <div id="form-message" class="form-error hidden"></div>
+
+        <div class="field">
+          <label for="pf-name">Product name <span class="req">*</span></label>
+          <input type="text" id="pf-name" maxlength="120" placeholder="e.g. Newari Gunyo Cholo" required>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="pf-category">Category <span class="req">*</span></label>
+            <select id="pf-category" required></select>
+          </div>
+          <div class="field">
+            <label for="pf-culture">Culture <span class="req">*</span></label>
+            <select id="pf-culture" required></select>
+          </div>
+          <div class="field">
+            <label for="pf-occasion">Occasion</label>
+            <select id="pf-occasion"><option value="">No specific occasion</option></select>
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="field">
+            <label for="pf-price">Price in Rs. <span class="req">*</span></label>
+            <input type="number" id="pf-price" min="0" step="1" placeholder="e.g. 4500" required>
+          </div>
+          <div class="field">
+            <label for="pf-stock">Stock (pieces) <span class="req">*</span></label>
+            <input type="number" id="pf-stock" min="0" step="1" placeholder="e.g. 10" required>
+          </div>
+          <div class="field">
+            <label for="pf-image">Image path or URL</label>
+            <input type="text" id="pf-image" placeholder="assets/img/products/example.svg">
+            <div class="hint">A path inside the project (e.g. assets/img/products/gunyo-cholo.svg) or an https image link.</div>
+          </div>
+        </div>
+
+        <img id="pf-image-preview" class="image-preview" src="../assets/img/site/placeholder.svg" alt="Product image preview">
+
+        <div class="field mt-2">
+          <label for="pf-desc">Short description</label>
+          <textarea id="pf-desc" rows="2" maxlength="400" placeholder="A short and attractive description shown near the price."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="pf-bg">Cultural background (the story behind it)</label>
+          <textarea id="pf-bg" rows="4" maxlength="800" placeholder="Explain the culture, when the item is worn and what makes it special."></textarea>
+        </div>
+
+        <div class="form-grid-2">
+          <label class="check-row"><input type="checkbox" id="pf-featured"> Feature this product on the home page</label>
+          <label class="check-row"><input type="checkbox" id="pf-active" checked> Visible in the store</label>
+        </div>
+
+        <div class="form-section-title" id="match-title">Matching jewelry (Complete the Look)</div>
+        <p class="small muted mb-2" id="match-hint"></p>
+        <div class="match-list" id="match-list"></div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit" id="save-product-btn">Save Product</button>
+          <a class="btn btn-outline" href="products.html">Cancel</a>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="../assets/vendor/supabase.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/admin-common.js"></script>
+  <script src="../assets/js/admin-product-form.js"></script>
+</body>
+</html>

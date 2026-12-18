@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#f8efe1"/>
+  <circle cx="400" cy="384" r="292" fill="#f0e1cf"/>
+  <circle cx="400" cy="384" r="312" fill="none" stroke="#e4ccab" stroke-width="3" stroke-dasharray="1 15" stroke-linecap="round"/>
+  <circle cx="78" cy="92" r="6" fill="#e4ccab"/><circle cx="722" cy="92" r="6" fill="#e4ccab"/>
+  <circle cx="78" cy="700" r="6" fill="#e4ccab"/><circle cx="722" cy="700" r="6" fill="#e4ccab"/>
+  <ellipse cx="400" cy="722" rx="168" ry="15" fill="#d6bd9b" opacity="0.6"/><path d="M 120 640 Q 260 590 400 640 Q 540 690 680 620 L 680 800 L 120 800 Z" fill="#f1dfc6" opacity="0.9"/>
+    <circle cx="288.0" cy="222.0" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="285.8" cy="219.8" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="288.2" cy="238.0" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="285.9" cy="235.7" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="288.6" cy="254.0" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="286.4" cy="251.7" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="289.5" cy="270.0" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="287.2" cy="267.7" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="290.7" cy="285.9" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="288.4" cy="283.7" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="292.3" cy="301.8" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="290.1" cy="299.6" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="294.4" cy="317.7" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="292.1" cy="315.5" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="296.9" cy="333.5" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="294.7" cy="331.3" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="300.0" cy="349.2" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="297.7" cy="347.0" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="303.6" cy="364.8" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="301.3" cy="362.5" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="307.9" cy="380.2" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="305.6" cy="378.0" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="312.8" cy="395.4" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="310.6" cy="393.2" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="318.6" cy="410.3" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="316.4" cy="408.1" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="325.4" cy="424.8" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="323.1" cy="422.6" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="333.2" cy="438.8" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="330.9" cy="436.5" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="342.3" cy="452.0" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="340.0" cy="449.7" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="352.8" cy="464.0" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="350.6" cy="461.7" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="365.1" cy="474.2" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="362.8" cy="472.0" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="379.1" cy="481.9" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="376.8" cy="479.6" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="394.6" cy="485.7" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="392.3" cy="483.5" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="410.5" cy="485.0" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="408.2" cy="482.7" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="425.6" cy="479.8" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="423.3" cy="477.5" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="439.0" cy="471.2" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="436.8" cy="468.9" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="450.7" cy="460.3" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="448.5" cy="458.0" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="460.8" cy="447.9" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="458.5" cy="445.6" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="469.4" cy="434.4" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="467.2" cy="432.2" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="476.9" cy="420.2" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="474.6" cy="418.0" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="483.3" cy="405.6" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="481.0" cy="403.3" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="488.8" cy="390.6" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="486.6" cy="388.3" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="493.6" cy="375.3" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="491.3" cy="373.1" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="497.6" cy="359.8" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="495.4" cy="357.6" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="501.1" cy="344.2" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="498.8" cy="342.0" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="504.0" cy="328.5" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="501.7" cy="326.2" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="506.3" cy="312.6" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="504.1" cy="310.4" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="508.2" cy="296.8" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="506.0" cy="294.5" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="509.7" cy="280.8" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="507.5" cy="278.6" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="510.8" cy="264.9" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="508.6" cy="262.6" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="511.5" cy="248.9" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="509.3" cy="246.6" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="511.9" cy="232.9" r="7.5" fill="#1f1816" stroke="#000" stroke-width="2.5"/>
+    <circle cx="509.7" cy="230.6" r="2.0" fill="#ffffff" opacity="0.55"/>
+    <circle cx="256.0" cy="222.0" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="253.2" cy="219.2" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="256.2" cy="239.0" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="253.3" cy="236.1" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="256.6" cy="256.0" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="253.8" cy="253.1" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="257.4" cy="273.0" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="254.5" cy="270.1" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="258.5" cy="289.9" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="255.7" cy="287.1" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="260.0" cy="306.9" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="257.2" cy="304.0" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="261.9" cy="323.8" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="259.1" cy="320.9" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="264.3" cy="340.6" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="261.4" cy="337.8" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="267.0" cy="357.4" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="264.2" cy="354.5" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="270.3" cy="374.1" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="267.4" cy="371.2" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="274.1" cy="390.6" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="271.2" cy="387.8" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="278.4" cy="407.1" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="275.6" cy="404.2" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="283.4" cy="423.3" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="280.6" cy="420.5" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="289.1" cy="439.3" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="286.3" cy="436.5" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="295.6" cy="455.0" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="292.8" cy="452.2" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="303.0" cy="470.4" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="300.1" cy="467.5" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="311.3" cy="485.2" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="308.4" cy="482.3" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="320.7" cy="499.3" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="317.9" cy="496.5" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="331.4" cy="512.6" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="328.5" cy="509.7" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="343.4" cy="524.5" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="340.6" cy="521.7" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="357.0" cy="534.7" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="354.2" cy="531.9" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="372.1" cy="542.5" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="369.2" cy="539.6" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="388.4" cy="547.1" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="385.6" cy="544.2" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="405.4" cy="547.8" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="402.5" cy="544.9" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="422.0" cy="544.6" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="419.2" cy="541.7" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="437.6" cy="537.9" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="434.8" cy="535.0" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="451.8" cy="528.5" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="448.9" cy="525.6" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="464.4" cy="517.1" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="461.5" cy="514.3" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="475.5" cy="504.3" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="472.7" cy="501.4" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="485.4" cy="490.5" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="482.6" cy="487.6" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="494.1" cy="475.9" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="491.3" cy="473.0" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="501.8" cy="460.7" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="498.9" cy="457.8" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="508.6" cy="445.1" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="505.7" cy="442.3" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="514.6" cy="429.2" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="511.7" cy="426.3" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="519.8" cy="413.0" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="516.9" cy="410.2" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="524.4" cy="396.7" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="521.5" cy="393.8" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="528.4" cy="380.1" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="525.5" cy="377.3" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="531.8" cy="363.5" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="529.0" cy="360.6" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="534.8" cy="346.7" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="531.9" cy="343.9" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="537.3" cy="329.9" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="534.4" cy="327.1" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="539.3" cy="313.1" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="536.5" cy="310.2" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="541.0" cy="296.1" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="538.1" cy="293.3" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="542.2" cy="279.2" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="539.4" cy="276.3" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="543.1" cy="262.2" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="540.3" cy="259.4" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="543.7" cy="245.2" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="540.9" cy="242.4" r="2.5" fill="#ffffff" opacity="0.55"/>
+    <circle cx="544.0" cy="228.2" r="9.5" fill="#241b19" stroke="#000" stroke-width="2.5"/>
+    <circle cx="541.1" cy="225.4" r="2.5" fill="#ffffff" opacity="0.55"/><circle cx="382.8" cy="545.9" r="9" fill="#a02622" stroke="#5c1410" stroke-width="2.5"/><circle cx="391.4" cy="547.5" r="9" fill="#a02622" stroke="#5c1410" stroke-width="2.5"/><circle cx="408.6" cy="547.5" r="9" fill="#a02622" stroke="#5c1410" stroke-width="2.5"/><circle cx="417.2" cy="545.9" r="9" fill="#a02622" stroke="#5c1410" stroke-width="2.5"/><circle cx="400" cy="560" r="30" fill="#dba63f" stroke="#2b1b15" stroke-width="5"/><circle cx="400" cy="560" r="18" fill="#f4d488" stroke="#8a5a14" stroke-width="3"/><circle cx="400" cy="560" r="8" fill="#a02622" stroke="#8a5a14" stroke-width="2.5"/><path d="M 400 590 L 414 618 L 400 648 L 386 618 Z" fill="#dba63f" stroke="#2b1b15" stroke-width="5" stroke-linejoin="round"/><circle cx="400" cy="660" r="8" fill="#1f1816" stroke="#000" stroke-width="2.5"/><path d="M 180 327 Q 180 340 193 340 Q 180 340 180 353 Q 180 340 167 340 Q 180 340 180 327 Z" fill="#dba63f"/><path d="M 620 338 Q 620 350 632 350 Q 620 350 620 362 Q 620 350 608 350 Q 620 350 620 338 Z" fill="#dba63f"/><path d="M 610 531 Q 610 540 619 540 Q 610 540 610 549 Q 610 540 601 540 Q 610 540 610 531 Z" fill="#dba63f"/></svg>

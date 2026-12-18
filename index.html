@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hamro Poshak — Nepali Traditional Dresses &amp; Matching Jewelry</title>
+  <meta name="description" content="Hamro Poshak is an online marketplace for authentic Nepali traditional dresses and matching jewelry, organised by culture, festival and occasion. Cash on Delivery inside Nepal.">
+  <link rel="icon" type="image/svg+xml" href="assets/img/site/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main class="page-main">
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Nepali Heritage Store</span>
+            <h1>Wear your <em>heritage</em>,<br>find the complete look.</h1>
+            <p class="lead">Authentic traditional dresses from Nepal's communities — paired with the jewelry that completes them. Simple ordering, Cash on Delivery, delivered anywhere in Nepal.</p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="shop.html">Shop the Collection</a>
+              <a class="btn btn-outline btn-lg" href="#complete-look">How matching works</a>
+            </div>
+
+            <form class="hero-search" id="hero-search" role="search">
+              <input type="search" id="hero-search-input" placeholder="Search Haku Patasi, tilhari, gunyo cholo..." aria-label="Search products">
+              <button class="btn btn-primary" type="submit">Search</button>
+            </form>
+
+            <div class="hero-stats">
+              <div><strong>6</strong><span>Cultures</span></div>
+              <div><strong>25+</strong><span>Curated pieces</span></div>
+              <div><strong>7</strong><span>Occasions</span></div>
+              <div><strong>COD</strong><span>Across Nepal</span></div>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-frame">
+              <img src="assets/img/site/hero.svg" alt="Illustration of a red Nepali gunyo cholo with tilhari, bangles, earrings and a diyo lamp">
+            </div>
+            <div class="hero-sticker">
+              <span class="dot">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1e6b62" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.3 6.8 19l1-5.8L3.5 9.1l5.9-.8L12 3z"/></svg>
+              </span>
+              <span><strong>Complete the Look</strong><span>Every dress suggests matching jewelry</span></span>
+            </div>
+            <span class="hero-badge np">हाम्रो पोशाक</span>
+          </div>
+        </div>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <span class="ico">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#a02622" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+            </span>
+            <span><strong>Cash on Delivery</strong><span>Pay when your order arrives</span></span>
+          </div>
+          <div class="trust-item">
+            <span class="ico">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#a02622" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            </span>
+            <span><strong>Optional Tailoring</strong><span>Add your measurements before ordering</span></span>
+          </div>
+          <div class="trust-item">
+            <span class="ico">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#a02622" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+            </span>
+            <span><strong>By Culture &amp; Festival</strong><span>Know the story behind every outfit</span></span>
+          </div>
+          <div class="trust-item">
+            <span class="ico">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#a02622" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10V6l7-3 7 3v5c0 5.5-7 10-7 10z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            </span>
+            <span><strong>Local Artisans</strong><span>Supporting Nepali tailors and makers</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CULTURES ============ -->
+    <section class="section" id="cultures">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Shop by Culture</span>
+            <h2>Every community has its own colours</h2>
+            <p>Explore dresses and ornaments that belong to a living tradition — and read the story of where each one comes from.</p>
+          </div>
+          <a class="btn btn-outline" href="shop.html">View all products →</a>
+        </div>
+        <div class="culture-grid" id="culture-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ OCCASIONS ============ -->
+    <section class="section" id="occasions">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Shop by Occasion</span>
+            <h2>What are you dressing up for?</h2>
+          </div>
+        </div>
+        <div class="occasion-row" id="occasion-row"></div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURED PRODUCTS ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Featured Picks</span>
+            <h2>Hand-picked for festival season</h2>
+            <p>Our most-loved dresses and matching jewelry, chosen by the Hamro Poshak team.</p>
+          </div>
+          <a class="btn btn-outline" href="shop.html?sort=featured">Browse all products →</a>
+        </div>
+        <div class="product-grid" id="featured-grid">
+          <div class="loader"><span class="spinner"></span> Loading our collection…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMPLETE THE LOOK ============ -->
+    <section class="section" id="complete-look">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Complete the Look</span>
+            <h2>One dress. The right jewelry. Zero guesswork.</h2>
+            <p>Not sure which necklace or earrings go with your outfit? We connect each dress to jewelry that matches its culture and colours.</p>
+          </div>
+        </div>
+        <div class="look-steps">
+          <div class="look-step">
+            <span class="num">1</span>
+            <h3>Pick your dress</h3>
+            <p>Browse Haku Patasi, Gunyo Cholo, Bakhu, Phariya and more — filtered by culture, category or the festival you are dressing for.</p>
+          </div>
+          <div class="look-step">
+            <span class="num">2</span>
+            <h3>See the matching jewelry</h3>
+            <p>On every dress page, the “Complete the Look” section suggests the jewelry that pairs with it — curated by our team for that culture.</p>
+          </div>
+          <div class="look-step">
+            <span class="num">3</span>
+            <h3>Add both to your cart</h3>
+            <p>Add your measurements for tailoring if you want, place the order with Cash on Delivery, and track it from your account.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <div>
+            <h2>Festival season is coming. Get your outfit ready.</h2>
+            <p>From Dashain and Tihar to weddings and cultural programs — find a look that feels like home.</p>
+          </div>
+          <a class="btn btn-lg" href="shop.html">Start shopping →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/vendor/supabase.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>

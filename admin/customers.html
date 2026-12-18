@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers — Admin — Hamro Poshak</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/site/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-side" id="admin-side"></aside>
+
+    <main class="admin-main">
+      <div class="admin-top">
+        <div>
+          <h1>Customers</h1>
+          <p>People registered at Hamro Poshak, their contact details and how much they have ordered.</p>
+        </div>
+        <div class="admin-user" id="admin-user"></div>
+      </div>
+
+      <div class="stat-grid" id="customer-stats">
+        <div class="stat-card c1"><div class="stat-label">Customers</div><div class="stat-value">…</div></div>
+        <div class="stat-card c2"><div class="stat-label">With Orders</div><div class="stat-value">…</div></div>
+        <div class="stat-card c3"><div class="stat-label">Repeat Customers</div><div class="stat-value">…</div></div>
+        <div class="stat-card c4"><div class="stat-label">Total Spent</div><div class="stat-value">…</div></div>
+      </div>
+
+      <div class="admin-toolbar">
+        <div class="flex gap-1 wrap" style="flex:1">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="search" id="c-search" placeholder="Search by name, phone, city or district…">
+          </div>
+          <select id="c-filter">
+            <option value="">All registered users</option>
+            <option value="customers">Customers only</option>
+            <option value="with-orders">Customers with orders</option>
+            <option value="admins">Admins</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <h2 id="customers-count">Customers</h2>
+          <span class="small muted">Order totals exclude cancelled orders.</span>
+        </div>
+        <div class="table-wrap" id="customers-table">
+          <div class="loader"><span class="spinner"></span> Loading customers…</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/vendor/supabase.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/admin-common.js"></script>
+  <script src="../assets/js/admin-customers.js"></script>
+</body>
+</html>

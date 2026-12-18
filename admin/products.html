@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products — Admin — Hamro Poshak</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/site/favicon.svg">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-side" id="admin-side"></aside>
+
+    <main class="admin-main">
+      <div class="admin-top">
+        <div>
+          <h1>Products</h1>
+          <p>Add new dresses and jewelry, update price and stock, hide items or assign matching jewelry.</p>
+        </div>
+        <div class="admin-user" id="admin-user"></div>
+      </div>
+
+      <div class="admin-toolbar">
+        <div class="flex gap-1 wrap" style="flex:1">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="search" id="p-search" placeholder="Search products by name…">
+          </div>
+          <select id="p-culture"><option value="">All cultures</option></select>
+          <select id="p-status">
+            <option value="">All products</option>
+            <option value="active">Visible in store</option>
+            <option value="hidden">Hidden from store</option>
+          </select>
+        </div>
+        <a class="btn btn-primary" href="product-form.html">＋ Add New Product</a>
+      </div>
+
+      <div class="admin-card">
+        <div class="admin-card-head">
+          <h2 id="products-count">Products</h2>
+        </div>
+        <div class="table-wrap" id="products-table">
+          <div class="loader"><span class="spinner"></span> Loading products…</div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="../assets/vendor/supabase.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/common.js"></script>
+  <script src="../assets/js/admin-common.js"></script>
+  <script src="../assets/js/admin-products.js"></script>
+</body>
+</html>

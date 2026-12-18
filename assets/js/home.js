@@ -2,14 +2,14 @@
 //  HAMRO POSHAK — home page
 // ============================================================
 
-// One nice illustration for each culture card
+// One real product photo for each culture card
 const CULTURE_IMAGES = {
-  newar: "assets/img/products/newari-gunyo-cholo.svg",
-  gurung: "assets/img/products/gurung-velvet-cholo.svg",
-  magar: "assets/img/products/magar-cholo-patuki.svg",
-  tharu: "assets/img/products/tharu-mahilwa.svg",
-  sherpa: "assets/img/products/sherpa-bakhu.svg",
-  nepali: "assets/img/products/gunyo-cholo.svg"
+  newar: "assets/img/products/real/newari-gunyo-cholo.jpg",
+  gurung: "assets/img/products/real/gurung-velvet-cholo.jpg",
+  magar: "assets/img/products/real/magar-cholo-patuki.jpg",
+  tharu: "assets/img/products/real/tharu-mahilwa.jpg",
+  sherpa: "assets/img/products/real/sherpa-bakhu.jpg",
+  nepali: "assets/img/products/real/dhaka-chaubandi.jpg"
 };
 
 async function loadHome() {

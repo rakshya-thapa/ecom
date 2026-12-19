@@ -547,7 +547,7 @@ h3 { font-size: 1.2rem; }
   overflow: hidden;
   display: block;
 }
-.product-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
+.product-thumb img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.45s ease; }
 .product-card:hover .product-thumb img { transform: scale(1.05); }
 .product-thumb .thumb-tags { position: absolute; top: 10px; left: 10px; display: flex; flex-direction: column; gap: 5px; align-items: flex-start; }
 .product-thumb .badge { font-size: 0.68rem; padding: 3px 9px; box-shadow: 1px 1px 0 rgba(43, 27, 21, 0.18); }
@@ -643,10 +643,9 @@ h3 { font-size: 1.2rem; }
   box-shadow: 7px 7px 0 var(--marigold);
   position: sticky;
   top: 100px;
-  /* real product photos are 3:2 — show them uncropped */
-  aspect-ratio: 3 / 2;
 }
-.detail-img img { width: 100%; height: 100%; object-fit: cover; }
+/* photos come in both landscape and portrait — show the whole product, never crop */
+.detail-img img { width: 100%; height: auto; display: block; }
 .detail-info .badges { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
 .detail-info h1 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 10px; }
 .detail-price { display: flex; align-items: baseline; gap: 12px; margin: 14px 0 6px; }

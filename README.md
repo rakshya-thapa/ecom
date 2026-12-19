@@ -46,7 +46,7 @@ You can also create a brand-new customer account from **Sign up** — email conf
 |---|---|---|
 | Home | `index.html` | Hero, quick search, shop-by-culture cards, featured products, shop-by-occasion, "Complete the Look" explanation, trust strip |
 | Shop | `shop.html` | All active products; search by name/description; filter by type (dress/jewelry), culture, category, occasion and price; sort (featured, price, newest); filters stay in the URL so links can be shared |
-| Product details | `product.html` | Large illustration, price, stock status, **cultural background**, facts (culture, category, occasion), **Complete the Look** matching jewelry (works from a dress to its jewelry *and* from jewelry back to matching dresses), optional **custom tailoring measurements** (chest, waist, hip, shoulder, sleeve, length + notes) |
+| Product details | `product.html` | Large product photo, price, stock status, **cultural background**, facts (culture, category, occasion), **Complete the Look** matching jewelry (works from a dress to its jewelry *and* from jewelry back to matching dresses), optional **custom tailoring measurements** (chest, waist, hip, shoulder, sleeve, length + notes) |
 | Cart | `cart.html` | Cart kept in `localStorage`; quantity stepper, remove, per-line measurements, subtotal, delivery charge (Rs. 150, free at Rs. 5,000+), grand total |
 | Checkout | `checkout.html` | Requires login; shipping address inside Nepal (province, district, city, ward, full address), phone validation, order note, order summary, Cash on Delivery confirmation. On success the page shows a confirmation card with the order code, amount to pay on delivery and links to the order history |
 | My Account | `account.html` | Order history with expandable details, visual status tracker, cancel a Pending order (stock is returned automatically), profile editing |
@@ -80,7 +80,7 @@ Admin pages are protected: the guard reads the logged-in user's `profiles.role` 
 | Database | Supabase PostgreSQL with Row Level Security | `supabase/schema.sql` |
 | Server-side logic | PostgreSQL functions called with `supabase.rpc()` | `place_order`, `cancel_order` — prices, delivery fee and totals are recalculated inside the database |
 | Libraries | `assets/vendor/supabase.js` (supabase-js v2) and local font files | Everything is vendored, so the site works offline except for Supabase API calls |
-| Images | Original hand-coded SVG illustrations (`assets/img/products/*.svg`, `assets/img/site/*.svg`) | No external images, no stock photos |
+| Images | Product photos stored in `assets/img/products/real/` | Local files, no external hotlinks; the original SVG illustrations are kept in `assets/img/products/*.svg` as unused backups |
 
 ### Folder structure
 
@@ -99,7 +99,7 @@ ecom/
 │   ├── css/style.css
 │   ├── fonts/              local Fraunces / DM Sans / Noto Sans Devanagari
 │   ├── img/
-│   │   ├── products/       25 product illustrations (SVG)
+│   │   ├── products/       real/ product photos (JPG/WebP) + original SVG backups
 │   │   └── site/           hero, favicon, placeholder
 │   ├── js/
 │   │   ├── config.js       Supabase URL + anon key
@@ -111,6 +111,7 @@ ecom/
 ├── supabase/
 │   ├── schema.sql          tables, RLS policies, triggers, RPCs (complete, up to date)
 │   ├── seed.sql            demo catalogue: 6 cultures, 11 categories, 7 occasions, 25 products, 12 matches
+│   ├── add-missing-products.sql   17 additional products imported from the extended catalogue (42 products in total)
 │   ├── patch_01_profile_role.sql   small fix for older databases
 │   └── patch_02_place_order.sql    small fix for older databases
 └── README.md
@@ -128,16 +129,17 @@ The Supabase project currently linked in `assets/js/config.js` is already set up
 3. In a new query, run the whole of `supabase/seed.sql`.
    It inserts the demo catalogue with every product pointing at its real photo in `assets/img/products/real/`. Products, cultures and matches are looked up by slug/name, so the script does not depend on specific numeric IDs.
    If you seeded an older copy of the database (the one using `assets/img/products/*.svg` drawings), run `supabase/update_product_images.sql` once to switch all 25 products to the real photos.
-4. Go to **Authentication → Sign In / Providers → Email** and:
+4. Optional: run `supabase/add-missing-products.sql` once to add the 17 extra products (Rai, Newari men's attire, sirbandi, dhaka saree, etc.). The live database already includes them, so this is only needed for a fresh install. Do not run it twice — it is not idempotent.
+5. Go to **Authentication → Sign In / Providers → Email** and:
    - switch **Enable Email provider** ON,
    - switch **Allow new users to sign up** ON (without this, sign-up fails with `422 Signups not allowed for this instance`),
    - turn **Confirm email** OFF (for local demo use; otherwise every new user must click a link in their inbox before they can log in).
-5. Create the two demo users. The quickest way is to paste the whole of `supabase/create_demo_users.sql` into the **SQL Editor** and run it — it creates both accounts, confirms their emails and promotes the admin in one go.
+6. Create the two demo users. The quickest way is to paste the whole of `supabase/create_demo_users.sql` into the **SQL Editor** and run it — it creates both accounts, confirms their emails and promotes the admin in one go.
    The manual way is **Authentication → Users → Add user** (tick *Auto Confirm User*):
    - `admin@hamroposhak.com` / `Admin@12345` — user metadata `full_name`: `Hamro Poshak Admin`
    - `sita@example.com` / `Sita@12345` — user metadata `full_name`: `Sita Shrestha`
    Signing up normally from the website also works; the `on_auth_user_created` trigger creates the matching `profiles` row.
-6. Promote the admin account (the trigger deliberately blocks self-promotion from the browser, so do this in the SQL Editor — `create_demo_users.sql` already does it):
+7. Promote the admin account (the trigger deliberately blocks self-promotion from the browser, so do this in the SQL Editor — `create_demo_users.sql` already does it):
 
    ```sql
    update public.profiles
@@ -145,7 +147,7 @@ The Supabase project currently linked in `assets/js/config.js` is already set up
    where id = (select id from auth.users where email = 'admin@hamroposhak.com');
    ```
 
-7. Copy your project URL and **anon / publishable** key into `assets/js/config.js`:
+8. Copy your project URL and **anon / publishable** key into `assets/js/config.js`:
 
    ```js
    const SUPABASE_URL = "https://YOUR-PROJECT.supabase.co";
@@ -204,7 +206,7 @@ The site was tested end-to-end in headless Microsoft Edge driven over the Chrome
 
 - Cash on Delivery only — no online payment gateway.
 - Local demo setup: email confirmation is turned off and emails are not sent.
-- Product images are illustrations (SVG) rather than photographs; admins choose an image path rather than uploading files (no Supabase Storage bucket is configured).
+- Product images are local photo files in `assets/img/products/real/`; admins choose an image path rather than uploading files (no Supabase Storage bucket is configured).
 - District/ward are free-text fields; there is no courier integration.
 - Intended to be run locally (`http://127.0.0.1:5500`); deploying to a static host would only require serving this folder as-is.
 

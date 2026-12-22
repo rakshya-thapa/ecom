@@ -47,7 +47,7 @@ You can also create a brand-new customer account from **Sign up** — email conf
 | Home | `index.html` | Hero, quick search, shop-by-culture cards, featured products, shop-by-occasion, "Complete the Look" explanation, trust strip |
 | Shop | `shop.html` | All active products; search by name/description; filter by type (dress/jewelry), culture, category, occasion and price; sort (featured, price, newest); filters stay in the URL so links can be shared |
 | Product details | `product.html` | Large illustration, price, exact stock count and per-order quantity limit, **cultural background**, facts (culture, category, occasion), **Complete the Look** matching jewelry, optional custom tailoring measurements |
-| Cart | `cart.html` | Cart kept in `localStorage`; refreshes current stock and prices when opened; quantity stepper capped by stock and the 20-item per-product order limit; remove, per-line measurements, subtotal, delivery charge, grand total |
+| Cart | `cart.html` | Cart kept in `localStorage`; refreshes current stock and prices when opened; quantity stepper capped by available stock; remove, per-line measurements, subtotal, delivery charge, grand total |
 | Checkout | `checkout.html` | Requires login; Nepal delivery address, phone validation, order note, order summary, Cash on Delivery plus study-only Khalti/eSewa simulations. No real payment is processed. Confirmation offers a downloadable receipt and Print / Save as PDF |
 | My Account | `account.html` | Order history with expandable details, receipt download / print-to-PDF, visual status tracker, cancel a Pending order (stock is returned automatically), profile editing |
 | Login / Register | `login.html`, `register.html` | Supabase Auth email + password, friendly error messages, redirect back to the page you came from |
@@ -166,7 +166,7 @@ The Supabase project currently linked in `assets/js/config.js` is already set up
 
 - **Price safety.** The browser never sends prices to the database. `place_order` receives only product IDs, quantities and measurement strings, then re-reads prices, stock and active flags, calculates the delivery fee and totals, locks stock with `for update`, inserts the order + items, and reduces stock — all in one transaction.
 - **Study-only payments.** Khalti and eSewa are simulated labels for project demonstrations. They never call a payment provider or charge a customer. COD remains available.
-- **Per-product quantity limit.** Customers can order up to 20 units of one product per order, and checkout still checks current stock in the database.
+- **Stock limit.** Customers can order no more than the current stock of a product; checkout validates availability in the database.
 - **Order receipts.** Customers can download a standalone HTML receipt or use the browser's Print dialog to save it as PDF, both immediately after checkout and from order history.
 - **Delivery fee.** Rs. 150 flat inside Nepal; **free** when the subtotal is Rs. 5,000 or more. Calculation lives in `place_order` (the cart shows the same rule).
 - **Order codes.** `HP-<year>-<4-digit sequence>` from the `order_code_seq` sequence, e.g. `HP-2026-0003`.

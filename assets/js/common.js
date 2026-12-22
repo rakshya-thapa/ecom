@@ -16,7 +16,6 @@ const PRODUCT_SELECT = "id, name, description, cultural_background, price, stock
 const DELIVERY_FEE = 150;
 const FREE_DELIVERY_ABOVE = 5000;
 const LOW_STOCK_LIMIT = 5;
-const MAX_ORDER_QUANTITY = 20;
 
 // ---------- tiny helpers ----------
 function $(selector, root = document) { return root.querySelector(selector); }
@@ -168,8 +167,8 @@ function statusBadge(status) {
 function stockBadge(stock) {
   const n = Number(stock) || 0;
   if (n <= 0) return `<span class="stock-pill out">Out of stock</span>`;
-  if (n <= LOW_STOCK_LIMIT) return `<span class="stock-pill low">Only ${n} left</span>`;
-  return `<span class="stock-pill ok">${n} remaining</span>`;
+  const className = n <= LOW_STOCK_LIMIT ? "low" : "ok";
+  return `<span class="stock-pill ${className}">${n} in stock</span>`;
 }
 
 // ---------- toast messages ----------
@@ -236,7 +235,7 @@ function addToCart(product, quantity = 1, measurements = "") {
     showToast("Sorry, this item is out of stock.", "error");
     return;
   }
-  const maxQuantity = Math.min(stock, MAX_ORDER_QUANTITY);
+  const maxQuantity = stock;
   const existing = cart.find((item) => Number(item.product_id) === Number(product.id));
 
   if (existing) {
@@ -514,7 +513,7 @@ function productCardHTML(product) {
       <div class="product-body">
         <div class="product-meta">${escapeHtml(culture.name || "")} · ${escapeHtml(category.name || "")}</div>
         <h3 class="product-name"><a href="${BASE}product.html?id=${product.id}">${escapeHtml(product.name)}</a></h3>
-        <div class="stock-note ${inStock ? (Number(product.stock) <= LOW_STOCK_LIMIT ? "low" : "ok") : "out"}">${inStock ? `${Number(product.stock)} in stock · Up to ${Math.min(Number(product.stock), MAX_ORDER_QUANTITY)} per order` : "Out of stock"}</div>
+        <div class="stock-note ${inStock ? (Number(product.stock) <= LOW_STOCK_LIMIT ? "low" : "ok") : "out"}">${inStock ? `${Number(product.stock)} in stock` : "Out of stock"}</div>
         <div class="product-foot">
           <div class="price"><small>PRICE</small>${formatNPR(product.price)}</div>
           <button class="quick-add" type="button" data-add="${product.id}" title="${inStock ? "Add to cart" : "Out of stock"}" ${inStock ? "" : "disabled"}>+</button>

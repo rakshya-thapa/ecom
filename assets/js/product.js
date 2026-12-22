@@ -33,7 +33,7 @@ function productDetailHTML(p) {
   const occasion = p.occasion || {};
   const isDress = category.type === "dress";
   const stock = Number(p.stock) || 0;
-  const maxQty = Math.min(stock, MAX_ORDER_QUANTITY);
+  const maxQty = stock;
 
   return `
     <div class="product-detail">
@@ -92,7 +92,6 @@ function productDetailHTML(p) {
             <input type="number" id="detail-qty" value="1" min="1" max="${maxQty}" ${stock <= 0 ? "disabled" : ""}>
             <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
           </div>
-          ${stock > 0 ? `<span class="small stock-limit-note">Maximum ${maxQty} per order</span>` : ""}
         </div>
 
         <div class="detail-actions">
@@ -111,7 +110,7 @@ function productDetailHTML(p) {
 
 function bindProductEvents(p) {
   const qtyInput = $("#detail-qty");
-  const maxQty = Math.min(Number(p.stock) || 0, MAX_ORDER_QUANTITY);
+  const maxQty = Number(p.stock) || 0;
 
   const setQty = (value) => {
     if (maxQty <= 0) return;

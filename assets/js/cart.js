@@ -5,7 +5,7 @@
 function cartItemHTML(item) {
   const isDress = item.type === "dress";
   const stock = Number(item.stock) || 0;
-  const maxQuantity = Math.min(stock, MAX_ORDER_QUANTITY);
+  const maxQuantity = stock;
   const isAvailable = item.is_available !== false && stock > 0;
   return `
     <div class="cart-item" data-id="${item.product_id}">
@@ -22,7 +22,7 @@ function cartItemHTML(item) {
             <input type="number" value="${item.quantity}" min="1" max="${Math.max(1, maxQuantity)}" data-qty="${item.product_id}" aria-label="Quantity" ${!isAvailable ? "disabled" : ""}>
             <button type="button" data-inc="${item.product_id}" aria-label="Increase quantity" ${!isAvailable || item.quantity >= maxQuantity ? "disabled" : ""}>+</button>
           </div>
-          <span class="small stock-limit-note">${isAvailable ? `${stock} in stock · Max ${maxQuantity} per order` : "Currently unavailable"}</span>
+          <span class="small stock-limit-note">${isAvailable ? `${stock} in stock` : "Currently unavailable"}</span>
           ${isDress ? `<button class="btn btn-sm btn-outline" type="button" data-edit-m="${item.product_id}">✂ ${item.measurements ? "Edit measurements" : "Add measurements"}</button>` : ""}
           <button class="remove-btn" type="button" data-remove="${item.product_id}">Remove</button>
         </div>
@@ -65,7 +65,7 @@ function renderCart() {
   const count = cartItemCount();
   const canCheckout = cart.every((item) => item.is_available !== false &&
     Number(item.stock) > 0 &&
-    Number(item.quantity) <= Math.min(Number(item.stock), MAX_ORDER_QUANTITY));
+    Number(item.quantity) <= Number(item.stock));
 
   root.innerHTML = `
     <div class="two-col">
@@ -104,7 +104,7 @@ function bindCartEvents() {
   const changeQty = (productId, newQty) => {
     const item = cart.find((i) => Number(i.product_id) === Number(productId));
     if (!item) return;
-    const max = item.is_available === false ? 0 : Math.min(Number(item.stock) || 0, MAX_ORDER_QUANTITY);
+    const max = item.is_available === false ? 0 : Number(item.stock) || 0;
     if (max <= 0) {
       showToast("This item is currently out of stock.", "error");
       return;
@@ -176,7 +176,7 @@ async function initCart() {
           item.is_available = !!product;
           item.stock = product ? Number(product.stock) : 0;
           if (product) item.price = Number(product.price);
-          const maxQuantity = Math.min(item.stock, MAX_ORDER_QUANTITY);
+          const maxQuantity = item.stock;
           if (maxQuantity > 0 && item.quantity > maxQuantity) {
             item.quantity = maxQuantity;
             showToast(`Quantity for "${item.name}" was adjusted to the current stock.`, "info");

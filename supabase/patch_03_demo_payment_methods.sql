@@ -64,10 +64,6 @@ begin
       raise exception 'Invalid quantity in your cart.';
     end if;
 
-    if v_qty > 20 then
-      raise exception 'You can order at most 20 pieces of each product.';
-    end if;
-
     select * into v_product from public.products where id = v_pid for update;
 
     if not found or not v_product.is_active then

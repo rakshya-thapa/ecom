@@ -114,7 +114,7 @@ function renderOrdersTable() {
       ? `<div class="empty-state" style="border:none;padding:34px 10px">
           <div class="big">🧾</div>
           <h3>No orders yet</h3>
-          <p>When a customer places a Cash on Delivery order, it will appear here.</p>
+          <p>When a customer places an order, it will appear here.</p>
         </div>`
       : `<div class="empty-state" style="border:none;padding:34px 10px">
           <h3>No orders match</h3>

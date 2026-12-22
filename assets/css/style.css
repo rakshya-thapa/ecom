@@ -267,6 +267,27 @@ h3 { font-size: 1.2rem; }
 .nav-links a:hover { background: var(--cream-deep); color: var(--ink); }
 .nav-links a.active { background: var(--ink); color: #fff8ef; }
 
+.category-bar {
+  background: var(--cream);
+  border-bottom: 1.5px solid var(--border);
+}
+.category-bar .container {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+}
+.category-main-link {
+  padding: 7px 11px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.category-main-link:hover { background: var(--paper); color: var(--ink); }
+.category-main-link.active { background: var(--ink); color: #fff8ef; }
+
 .nav-right { display: flex; align-items: center; gap: 10px; }
 .cart-link {
   position: relative;
@@ -573,6 +594,7 @@ h3 { font-size: 1.2rem; }
 .stock-note.low { color: #b06a10; }
 .stock-note.out { color: var(--red); }
 .stock-note.ok { color: var(--green); }
+.stock-limit-note { color: var(--muted); font-size: 0.8rem; }
 
 /* ---------- 6. Shop page ---------- */
 .shop-layout { display: grid; grid-template-columns: 262px 1fr; gap: 30px; align-items: start; }
@@ -764,6 +786,22 @@ h3 { font-size: 1.2rem; }
 .cod-box .radio-dot { width: 20px; height: 20px; border-radius: 50%; border: 5px solid var(--crimson); flex-shrink: 0; margin-top: 2px; }
 .cod-box strong { display: block; font-size: 0.94rem; }
 .cod-box span { font-size: 0.8rem; color: var(--muted); }
+.payment-options { display: grid; gap: 9px; }
+.payment-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  background: var(--paper);
+  cursor: pointer;
+}
+.payment-option.selected { border-color: var(--ink); background: var(--cream); }
+.payment-option input { margin-top: 3px; accent-color: var(--crimson); }
+.payment-option strong, .payment-option small { display: block; }
+.payment-option small { color: var(--muted); margin-top: 2px; }
+.receipt-actions { display: flex; justify-content: center; gap: 9px; flex-wrap: wrap; }
 .success-card { max-width: 620px; margin: 20px auto 0; text-align: center; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 24px; padding: 40px 30px; box-shadow: 7px 7px 0 var(--marigold); }
 .success-check { width: 70px; height: 70px; border-radius: 50%; background: var(--green-soft); color: var(--green); display: grid; place-items: center; margin: 0 auto 16px; font-size: 2rem; border: 1.5px solid var(--ink); }
 .success-card h2 { margin-bottom: 8px; }

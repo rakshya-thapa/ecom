@@ -46,10 +46,10 @@ You can also create a brand-new customer account from **Sign up** — email conf
 |---|---|---|
 | Home | `index.html` | Hero, quick search, shop-by-culture cards, featured products, shop-by-occasion, "Complete the Look" explanation, trust strip |
 | Shop | `shop.html` | All active products; search by name/description; filter by type (dress/jewelry), culture, category, occasion and price; sort (featured, price, newest); filters stay in the URL so links can be shared |
-| Product details | `product.html` | Large illustration, price, stock status, **cultural background**, facts (culture, category, occasion), **Complete the Look** matching jewelry (works from a dress to its jewelry *and* from jewelry back to matching dresses), optional **custom tailoring measurements** (chest, waist, hip, shoulder, sleeve, length + notes) |
-| Cart | `cart.html` | Cart kept in `localStorage`; quantity stepper, remove, per-line measurements, subtotal, delivery charge (Rs. 150, free at Rs. 5,000+), grand total |
-| Checkout | `checkout.html` | Requires login; shipping address inside Nepal (province, district, city, ward, full address), phone validation, order note, order summary, Cash on Delivery confirmation. On success the page shows a confirmation card with the order code, amount to pay on delivery and links to the order history |
-| My Account | `account.html` | Order history with expandable details, visual status tracker, cancel a Pending order (stock is returned automatically), profile editing |
+| Product details | `product.html` | Large illustration, price, exact stock count and per-order quantity limit, **cultural background**, facts (culture, category, occasion), **Complete the Look** matching jewelry, optional custom tailoring measurements |
+| Cart | `cart.html` | Cart kept in `localStorage`; refreshes current stock and prices when opened; quantity stepper capped by stock and the 20-item per-product order limit; remove, per-line measurements, subtotal, delivery charge, grand total |
+| Checkout | `checkout.html` | Requires login; Nepal delivery address, phone validation, order note, order summary, Cash on Delivery plus study-only Khalti/eSewa simulations. No real payment is processed. Confirmation offers a downloadable receipt and Print / Save as PDF |
+| My Account | `account.html` | Order history with expandable details, receipt download / print-to-PDF, visual status tracker, cancel a Pending order (stock is returned automatically), profile editing |
 | Login / Register | `login.html`, `register.html` | Supabase Auth email + password, friendly error messages, redirect back to the page you came from |
 
 **Order status flow:** Pending → Processing → Shipped → Delivered, or Cancelled.
@@ -112,7 +112,8 @@ ecom/
 │   ├── schema.sql          tables, RLS policies, triggers, RPCs (complete, up to date)
 │   ├── seed.sql            demo catalogue: 6 cultures, 11 categories, 7 occasions, 25 products, 12 matches
 │   ├── patch_01_profile_role.sql   small fix for older databases
-│   └── patch_02_place_order.sql    small fix for older databases
+│   ├── patch_02_place_order.sql    small fix for older databases
+│   └── patch_03_demo_payment_methods.sql  adds simulated payment method choices for existing databases
 └── README.md
 ```
 
@@ -155,13 +156,18 @@ The Supabase project currently linked in `assets/js/config.js` is already set up
    Never put the `service_role` / secret key in `config.js` or anywhere in the project.
 
 > **Existing database created with an earlier version of `schema.sql`?**
-> `supabase/patch_01_profile_role.sql` (role protection fix) and `supabase/patch_02_place_order.sql` (fixes a "column reference `order_code` is ambiguous" error when placing an order) are small patches that make an old database match the current `schema.sql`. Both have already been applied to the linked project. Fresh installs do **not** need them because `schema.sql` already includes both fixes.
+> `supabase/patch_01_profile_role.sql` (role protection fix) and `supabase/patch_02_place_order.sql` (fixes a "column reference `order_code` is ambiguous" error when placing an order) are small patches for older database versions. Both have already been applied to the linked project. Fresh installs do **not** need them because `schema.sql` includes both fixes.
+>
+> To enable the study-only payment choices on an existing database, run `supabase/patch_03_demo_payment_methods.sql` in the Supabase SQL Editor. It records COD, Khalti (Demo), or eSewa (Demo) on the order; it does not connect to either provider or process a charge. Fresh installs already get this function from `schema.sql`.
 
 ---
 
 ## 5. How the important rules work
 
 - **Price safety.** The browser never sends prices to the database. `place_order` receives only product IDs, quantities and measurement strings, then re-reads prices, stock and active flags, calculates the delivery fee and totals, locks stock with `for update`, inserts the order + items, and reduces stock — all in one transaction.
+- **Study-only payments.** Khalti and eSewa are simulated labels for project demonstrations. They never call a payment provider or charge a customer. COD remains available.
+- **Per-product quantity limit.** Customers can order up to 20 units of one product per order, and checkout still checks current stock in the database.
+- **Order receipts.** Customers can download a standalone HTML receipt or use the browser's Print dialog to save it as PDF, both immediately after checkout and from order history.
 - **Delivery fee.** Rs. 150 flat inside Nepal; **free** when the subtotal is Rs. 5,000 or more. Calculation lives in `place_order` (the cart shows the same rule).
 - **Order codes.** `HP-<year>-<4-digit sequence>` from the `order_code_seq` sequence, e.g. `HP-2026-0003`.
 - **Stock return.** Updating an order's status to `Cancelled` fires the `restock_cancelled_order` trigger, which adds the item quantities back to `products.stock` once. Cancelled orders cannot be re-activated in the admin UI.
@@ -200,9 +206,9 @@ The site was tested end-to-end in headless Microsoft Edge driven over the Chrome
 
 ---
 
-## 8. Known limitations (by design, for a college project)
+## 8. Known limitations
 
-- Cash on Delivery only — no online payment gateway.
+- Khalti and eSewa are demo simulations; no live payment gateway or online charges are connected.
 - Local demo setup: email confirmation is turned off and emails are not sent.
 - Product images are illustrations (SVG) rather than photographs; admins choose an image path rather than uploading files (no Supabase Storage bucket is configured).
 - District/ward are free-text fields; there is no courier integration.

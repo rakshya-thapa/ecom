@@ -33,7 +33,7 @@ function productDetailHTML(p) {
   const occasion = p.occasion || {};
   const isDress = category.type === "dress";
   const stock = Number(p.stock) || 0;
-  const maxQty = Math.max(1, Math.min(stock, 10));
+  const maxQty = Math.min(stock, MAX_ORDER_QUANTITY);
 
   return `
     <div class="product-detail">
@@ -92,7 +92,7 @@ function productDetailHTML(p) {
             <input type="number" id="detail-qty" value="1" min="1" max="${maxQty}" ${stock <= 0 ? "disabled" : ""}>
             <button type="button" id="qty-plus" aria-label="Increase quantity">+</button>
           </div>
-          ${stock > 0 && stock <= LOW_STOCK_LIMIT ? `<span class="small" style="color:#9a620e;font-weight:600">Only ${stock} piece${stock > 1 ? "s" : ""} left in stock</span>` : ""}
+          ${stock > 0 ? `<span class="small stock-limit-note">Maximum ${maxQty} per order</span>` : ""}
         </div>
 
         <div class="detail-actions">
@@ -103,7 +103,7 @@ function productDetailHTML(p) {
         </div>
 
         <p class="detail-note">
-          <span>🚚</span> Delivery charge Rs. 150 — FREE on orders of Rs. 5,000 or more. Pay cash when it arrives.
+          <span>🚚</span> Delivery charge Rs. 150 — FREE on orders of Rs. 5,000 or more. Choose a payment option at checkout.
         </p>
       </div>
     </div>`;
@@ -111,9 +111,10 @@ function productDetailHTML(p) {
 
 function bindProductEvents(p) {
   const qtyInput = $("#detail-qty");
-  const maxQty = Math.max(1, Math.min(Number(p.stock) || 1, 10));
+  const maxQty = Math.min(Number(p.stock) || 0, MAX_ORDER_QUANTITY);
 
   const setQty = (value) => {
+    if (maxQty <= 0) return;
     const n = Math.min(maxQty, Math.max(1, Number(value) || 1));
     qtyInput.value = n;
   };

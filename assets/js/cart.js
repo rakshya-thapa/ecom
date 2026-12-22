@@ -4,6 +4,9 @@
 
 function cartItemHTML(item) {
   const isDress = item.type === "dress";
+  const stock = Number(item.stock) || 0;
+  const maxQuantity = Math.min(stock, MAX_ORDER_QUANTITY);
+  const isAvailable = item.is_available !== false && stock > 0;
   return `
     <div class="cart-item" data-id="${item.product_id}">
       <a href="product.html?id=${item.product_id}">
@@ -15,10 +18,11 @@ function cartItemHTML(item) {
 
         <div class="flex items-center gap-1 wrap">
           <div class="qty-stepper">
-            <button type="button" data-dec="${item.product_id}" aria-label="Decrease quantity">−</button>
-            <input type="number" value="${item.quantity}" min="1" max="${Math.max(item.stock, item.quantity)}" data-qty="${item.product_id}" aria-label="Quantity">
-            <button type="button" data-inc="${item.product_id}" aria-label="Increase quantity">+</button>
+            <button type="button" data-dec="${item.product_id}" aria-label="Decrease quantity" ${!isAvailable || item.quantity <= 1 ? "disabled" : ""}>−</button>
+            <input type="number" value="${item.quantity}" min="1" max="${Math.max(1, maxQuantity)}" data-qty="${item.product_id}" aria-label="Quantity" ${!isAvailable ? "disabled" : ""}>
+            <button type="button" data-inc="${item.product_id}" aria-label="Increase quantity" ${!isAvailable || item.quantity >= maxQuantity ? "disabled" : ""}>+</button>
           </div>
+          <span class="small stock-limit-note">${isAvailable ? `${stock} in stock · Max ${maxQuantity} per order` : "Currently unavailable"}</span>
           ${isDress ? `<button class="btn btn-sm btn-outline" type="button" data-edit-m="${item.product_id}">✂ ${item.measurements ? "Edit measurements" : "Add measurements"}</button>` : ""}
           <button class="remove-btn" type="button" data-remove="${item.product_id}">Remove</button>
         </div>
@@ -59,6 +63,9 @@ function renderCart() {
   const remaining = Math.max(0, FREE_DELIVERY_ABOVE - subtotal);
   const progress = Math.min(100, (subtotal / FREE_DELIVERY_ABOVE) * 100);
   const count = cartItemCount();
+  const canCheckout = cart.every((item) => item.is_available !== false &&
+    Number(item.stock) > 0 &&
+    Number(item.quantity) <= Math.min(Number(item.stock), MAX_ORDER_QUANTITY));
 
   root.innerHTML = `
     <div class="two-col">
@@ -79,8 +86,11 @@ function renderCart() {
                <div class="ship-progress"><span style="width:${progress}%"></span></div></div>`
           : `<div class="free-ship-hint">🎉 Great! You get <strong>free delivery</strong> on this order.</div>`}
         <div class="summary-row total"><span>Total</span><span>${formatNPR(total)}</span></div>
-        <a class="btn btn-primary btn-lg btn-block mt-2" href="checkout.html">Proceed to Checkout →</a>
-        <p class="small muted mt-2" style="text-align:center">Cash on Delivery · You pay when your order reaches you.</p>
+        ${canCheckout
+          ? `<a class="btn btn-primary btn-lg btn-block mt-2" href="checkout.html">Proceed to Checkout →</a>`
+          : `<button class="btn btn-primary btn-lg btn-block mt-2" type="button" disabled>Checkout unavailable</button>
+             <p class="form-error mt-1">Update or remove unavailable items before checkout.</p>`}
+        <p class="small muted mt-2" style="text-align:center">Choose Cash on Delivery or a simulated Khalti / eSewa method at checkout.</p>
       </aside>
     </div>`;
 
@@ -94,7 +104,11 @@ function bindCartEvents() {
   const changeQty = (productId, newQty) => {
     const item = cart.find((i) => Number(i.product_id) === Number(productId));
     if (!item) return;
-    const max = Math.max(1, Number(item.stock) || 20);
+    const max = item.is_available === false ? 0 : Math.min(Number(item.stock) || 0, MAX_ORDER_QUANTITY);
+    if (max <= 0) {
+      showToast("This item is currently out of stock.", "error");
+      return;
+    }
     if (newQty > max) {
       showToast(`Only ${max} piece(s) of this item are available.`, "error");
       newQty = max;
@@ -144,4 +158,38 @@ function bindCartEvents() {
   }));
 }
 
-document.addEventListener("DOMContentLoaded", renderCart);
+async function initCart() {
+  const cart = getCart();
+  if (cart.length > 0) {
+    try {
+      const { data, error } = await supabaseClient
+        .from("products")
+        .select("id, price, stock, is_active")
+        .in("id", cart.map((item) => Number(item.product_id)));
+
+      if (error) {
+        showToast("Could not refresh cart stock: " + error.message, "error");
+        console.error("Could not refresh cart stock:", error);
+      } else {
+        cart.forEach((item) => {
+          const product = (data || []).find((row) => Number(row.id) === Number(item.product_id) && row.is_active);
+          item.is_available = !!product;
+          item.stock = product ? Number(product.stock) : 0;
+          if (product) item.price = Number(product.price);
+          const maxQuantity = Math.min(item.stock, MAX_ORDER_QUANTITY);
+          if (maxQuantity > 0 && item.quantity > maxQuantity) {
+            item.quantity = maxQuantity;
+            showToast(`Quantity for "${item.name}" was adjusted to the current stock.`, "info");
+          }
+        });
+        saveCart(cart);
+      }
+    } catch (error) {
+      showToast("Could not refresh cart stock. Please check product availability before ordering.", "error");
+      console.error("Could not refresh cart stock:", error);
+    }
+  }
+  renderCart();
+}
+
+document.addEventListener("DOMContentLoaded", initCart);

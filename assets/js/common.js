@@ -16,6 +16,7 @@ const PRODUCT_SELECT = "id, name, description, cultural_background, price, stock
 const DELIVERY_FEE = 150;
 const FREE_DELIVERY_ABOVE = 5000;
 const LOW_STOCK_LIMIT = 5;
+const MAX_ORDER_QUANTITY = 20;
 
 // ---------- tiny helpers ----------
 function $(selector, root = document) { return root.querySelector(selector); }
@@ -55,6 +56,95 @@ function formatDateTime(dateText) {
     d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
 }
 
+function receiptDocumentHTML(order) {
+  const items = order.order_items || order.items || [];
+  const isDemoPayment = ["Khalti (Demo)", "eSewa (Demo)"].includes(order.payment_method);
+  const address = [
+    order.address,
+    order.city && `${order.city}${order.ward ? "-" + order.ward : ""}`,
+    order.district,
+    order.province
+  ].filter(Boolean).join(", ");
+
+  return `<!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <title>Receipt ${escapeHtml(order.order_code || "")} — Hamro Poshak</title>
+      <style>
+        * { box-sizing: border-box; }
+        body { max-width: 760px; margin: 32px auto; padding: 24px; color: #2b1b15; font: 14px/1.5 Arial, sans-serif; }
+        header { display: flex; justify-content: space-between; gap: 20px; border-bottom: 2px solid #2b1b15; padding-bottom: 16px; }
+        h1 { margin: 0 0 4px; font-size: 24px; }
+        p { margin: 4px 0; }
+        .muted { color: #76665a; }
+        .details { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 22px 0; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 10px 8px; border-bottom: 1px solid #e4d8c8; text-align: left; }
+        th:last-child, td:last-child { text-align: right; }
+        .totals { width: min(100%, 340px); margin: 18px 0 0 auto; }
+        .totals p { display: flex; justify-content: space-between; gap: 18px; }
+        .grand-total { border-top: 2px solid #2b1b15; padding-top: 10px; font-size: 17px; font-weight: 700; }
+        footer { margin-top: 30px; border-top: 1px solid #e4d8c8; padding-top: 14px; }
+        @media print { body { margin: 0 auto; padding: 8mm; } }
+        @media (max-width: 560px) { body { margin: 0; padding: 16px; } header, .details { display: block; } .details > div + div { margin-top: 14px; } }
+      </style>
+    </head>
+    <body>
+      <header>
+        <div><h1>Hamro Poshak</h1><p class="muted">Order receipt</p></div>
+        <div><strong>${escapeHtml(order.order_code || "Order")}</strong><p>${escapeHtml(formatDateTime(order.created_at || new Date().toISOString()))}</p></div>
+      </header>
+      <section class="details">
+        <div><strong>Customer</strong><p>${escapeHtml(order.full_name || "")}</p><p>${escapeHtml(order.phone || "")}</p><p>${escapeHtml(order.email || "")}</p></div>
+        <div><strong>Delivery address</strong><p>${escapeHtml(address || order.address || "")}</p><p><strong>Payment method:</strong> ${escapeHtml(order.payment_method || "Cash on Delivery")}</p></div>
+      </section>
+      <table>
+        <thead><tr><th>Item</th><th>Qty</th><th>Unit price</th><th>Line total</th></tr></thead>
+        <tbody>${items.map((item) => {
+          const quantity = Number(item.quantity) || 0;
+          const price = Number(item.price) || 0;
+          const lineTotal = item.line_total === undefined ? price * quantity : Number(item.line_total);
+          return `<tr><td>${escapeHtml(item.product_name || item.name || "Product")}${item.measurements ? `<br><span class="muted">${escapeHtml(item.measurements)}</span>` : ""}</td><td>${quantity}</td><td>${formatNPR(price)}</td><td>${formatNPR(lineTotal)}</td></tr>`;
+        }).join("")}</tbody>
+      </table>
+      <section class="totals">
+        <p><span>Subtotal</span><strong>${formatNPR(order.subtotal)}</strong></p>
+        <p><span>Delivery</span><strong>${Number(order.delivery_fee) === 0 ? "FREE" : formatNPR(order.delivery_fee)}</strong></p>
+        <p class="grand-total"><span>Total</span><span>${formatNPR(order.total)}</span></p>
+      </section>
+      <footer><p>Thank you for shopping with Hamro Poshak.</p><p class="muted">${isDemoPayment ? "Demo payment method selected. No payment was processed." : "This receipt confirms your order. Pay the amount in cash when it is delivered."}</p></footer>
+    </body>
+    </html>`;
+}
+
+function downloadOrderReceipt(order) {
+  const blob = new Blob([receiptDocumentHTML(order)], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  const filename = String(order.order_code || "order-receipt").replace(/[^a-z0-9_-]/gi, "-");
+  link.href = url;
+  link.download = `${filename}-receipt.html`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function printOrderReceipt(order) {
+  const printWindow = window.open("", "_blank");
+  if (!printWindow) {
+    showToast("Allow pop-ups to print or save your receipt as PDF.", "error");
+    return;
+  }
+  printWindow.document.open();
+  printWindow.document.write(receiptDocumentHTML(order));
+  printWindow.document.close();
+  printWindow.focus();
+  setTimeout(() => printWindow.print(), 250);
+}
+
 function initials(name) {
   const parts = String(name || "User").trim().split(/\s+/);
   return ((parts[0] || "U")[0] + (parts[1] ? parts[1][0] : "")).toUpperCase();
@@ -79,7 +169,7 @@ function stockBadge(stock) {
   const n = Number(stock) || 0;
   if (n <= 0) return `<span class="stock-pill out">Out of stock</span>`;
   if (n <= LOW_STOCK_LIMIT) return `<span class="stock-pill low">Only ${n} left</span>`;
-  return `<span class="stock-pill ok">In stock</span>`;
+  return `<span class="stock-pill ok">${n} remaining</span>`;
 }
 
 // ---------- toast messages ----------
@@ -141,17 +231,25 @@ function updateCartBadge() {
 function addToCart(product, quantity = 1, measurements = "") {
   const cart = getCart();
   const qty = Math.max(1, Number(quantity) || 1);
+  const stock = Number(product.stock) || 0;
+  if (stock <= 0) {
+    showToast("Sorry, this item is out of stock.", "error");
+    return;
+  }
+  const maxQuantity = Math.min(stock, MAX_ORDER_QUANTITY);
   const existing = cart.find((item) => Number(item.product_id) === Number(product.id));
 
   if (existing) {
-    const newQty = Math.min(existing.quantity + qty, Number(product.stock) || 20);
+    const newQty = Math.min(existing.quantity + qty, maxQuantity);
     if (newQty === existing.quantity) {
       showToast("You already have all available stock of this item in your cart.", "info");
       return;
     }
     existing.quantity = newQty;
     if (measurements) existing.measurements = measurements;
-    // refresh saved price / name / image in case they changed
+    existing.stock = stock;
+    existing.is_available = true;
+    // Refresh saved product details in case they changed.
     existing.price = product.price;
     existing.name = product.name;
     existing.image_url = product.image_url;
@@ -163,8 +261,9 @@ function addToCart(product, quantity = 1, measurements = "") {
       image_url: product.image_url,
       type: product.category ? product.category.type : "",
       culture: product.culture ? product.culture.name : "",
-      stock: Number(product.stock) || 0,
-      quantity: Math.min(qty, Number(product.stock) || qty),
+      stock,
+      is_available: true,
+      quantity: Math.min(qty, maxQuantity),
       measurements: measurements || ""
     });
   }
@@ -296,9 +395,6 @@ function renderHeaderFooter() {
           </a>
           <nav class="nav-links" id="nav-links">
             <a href="${BASE}index.html" class="${page === "index.html" ? "active" : ""}">Home</a>
-            <a href="${BASE}shop.html" class="${page === "shop.html" && !location.search ? "active" : ""}">Shop All</a>
-            <a href="${BASE}shop.html?type=dress">Dresses</a>
-            <a href="${BASE}shop.html?type=jewelry">Jewelry</a>
             <a href="${BASE}index.html#cultures">Cultures</a>
             <a href="${BASE}account.html">My Orders</a>
           </nav>
@@ -314,7 +410,12 @@ function renderHeaderFooter() {
             <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">☰</button>
           </div>
         </div>
-      </header>`;
+      </header>
+      <nav class="category-bar" aria-label="Product categories">
+        <div class="container">
+          <a class="category-main-link ${page === "shop.html" ? "active" : ""}" href="${BASE}shop.html" ${page === "shop.html" ? 'aria-current="page"' : ""}>Category</a>
+        </div>
+      </nav>`;
 
     const toggle = $("#menu-toggle");
     if (toggle) toggle.addEventListener("click", () => $("#nav-links").classList.toggle("open"));
@@ -362,7 +463,7 @@ function renderHeaderFooter() {
             </div>
           </div>
           <div class="footer-bottom">
-            <span>© ${new Date().getFullYear()} Hamro Poshak — College Project. Made with ❤ for Nepali culture.</span>
+            <span>© ${new Date().getFullYear()} Hamro Poshak. All rights reserved.</span>
             <span class="np">नेपाली पोशाक, नेपाली पहिचान</span>
           </div>
         </div>
@@ -413,6 +514,7 @@ function productCardHTML(product) {
       <div class="product-body">
         <div class="product-meta">${escapeHtml(culture.name || "")} · ${escapeHtml(category.name || "")}</div>
         <h3 class="product-name"><a href="${BASE}product.html?id=${product.id}">${escapeHtml(product.name)}</a></h3>
+        <div class="stock-note ${inStock ? (Number(product.stock) <= LOW_STOCK_LIMIT ? "low" : "ok") : "out"}">${inStock ? `${Number(product.stock)} in stock · Up to ${Math.min(Number(product.stock), MAX_ORDER_QUANTITY)} per order` : "Out of stock"}</div>
         <div class="product-foot">
           <div class="price"><small>PRICE</small>${formatNPR(product.price)}</div>
           <button class="quick-add" type="button" data-add="${product.id}" title="${inStock ? "Add to cart" : "Out of stock"}" ${inStock ? "" : "disabled"}>+</button>

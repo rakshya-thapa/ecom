@@ -306,9 +306,11 @@ create policy "order_items: admin write"
 --  4. BACKEND LOGIC (called from JavaScript with supabase.rpc)
 -- ============================================================
 
--- Place a Cash on Delivery order.
+-- Place an order with COD or a simulated online payment option.
 -- The browser only sends product ids, quantities and measurement notes.
 -- Prices, delivery fee and totals are calculated HERE so they cannot be faked.
+drop function if exists public.place_order(jsonb, text, text, text, text, text, text, text, text);
+
 create or replace function public.place_order(
   p_items     jsonb,      -- [{"product_id": 1, "quantity": 1, "measurements": "..."}]
   p_full_name text,
@@ -318,7 +320,8 @@ create or replace function public.place_order(
   p_city      text,
   p_ward      text,
   p_address   text,
-  p_notes     text default ''
+  p_notes     text default '',
+  p_payment_method text default 'Cash on Delivery'
 )
 returns table (order_id bigint, order_code text, total numeric)
 language plpgsql
@@ -351,6 +354,10 @@ begin
     raise exception 'Please fill in your name, phone number and delivery address.';
   end if;
 
+  if coalesce(p_payment_method, '') not in ('Cash on Delivery', 'Khalti (Demo)', 'eSewa (Demo)') then
+    raise exception 'Please select a supported payment method.';
+  end if;
+
   -- No duplicate products in one order
   if (select count(distinct (value ->> 'product_id')) from jsonb_array_elements(p_items))
      <> jsonb_array_length(p_items) then
@@ -362,8 +369,12 @@ begin
     v_pid := (v_item ->> 'product_id')::bigint;
     v_qty := coalesce((v_item ->> 'quantity')::integer, 0);
 
-    if v_qty <= 0 or v_qty > 20 then
+    if v_qty <= 0 then
       raise exception 'Invalid quantity in your cart.';
+    end if;
+
+    if v_qty > 20 then
+      raise exception 'You can order at most 20 pieces of each product.';
     end if;
 
     select * into v_product from public.products where id = v_pid for update;
@@ -388,10 +399,10 @@ begin
   v_total := v_subtotal + v_delivery;
 
   insert into public.orders as o
-    (user_id, full_name, phone, province, district, city, ward, address, notes, subtotal, delivery_fee, total)
+    (user_id, full_name, phone, province, district, city, ward, address, notes, payment_method, subtotal, delivery_fee, total)
   values
     (v_uid, trim(p_full_name), trim(p_phone), coalesce(p_province, ''), coalesce(p_district, ''),
-     coalesce(p_city, ''), coalesce(p_ward, ''), trim(p_address), coalesce(p_notes, ''),
+     coalesce(p_city, ''), coalesce(p_ward, ''), trim(p_address), coalesce(p_notes, ''), p_payment_method,
      v_subtotal, v_delivery, v_total)
   -- table alias "o" avoids confusion with the OUT parameter named order_code
   returning o.id, o.order_code into v_order_id, v_code;
@@ -454,7 +465,9 @@ end;
 $$;
 
 -- Only logged-in users may call the two functions above
-revoke all on function public.place_order(jsonb, text, text, text, text, text, text, text, text) from public, anon;
 revoke all on function public.cancel_order(bigint) from public, anon;
-grant execute on function public.place_order(jsonb, text, text, text, text, text, text, text, text) to authenticated;
+revoke all on function public.place_order(jsonb, text, text, text, text, text, text, text, text, text) from public, anon;
+grant execute on function public.place_order(jsonb, text, text, text, text, text, text, text, text, text) to authenticated;
 grant execute on function public.cancel_order(bigint) to authenticated;
+
+notify pgrst, 'reload schema';

@@ -1,5 +1,5 @@
 // ============================================================
-//  HAMRO POSHAK — checkout page (Cash on Delivery)
+//  HAMRO POSHAK — checkout page (COD + demo payment methods)
 // ============================================================
 
 const PROVINCES = ["Koshi", "Madhesh", "Bagmati", "Gandaki", "Lumbini", "Karnali", "Sudurpashchim"];
@@ -83,18 +83,25 @@ async function initCheckout() {
         </div>
 
         <div class="panel-title mt-3">2. Payment method</div>
-        <div class="cod-box">
-          <span class="radio-dot"></span>
-          <div>
-            <strong>Cash on Delivery (COD)</strong>
-            <span>Pay <b>${formatNPR(total)}</b> in cash when your order is delivered. No online payment needed.</span>
-          </div>
+        <div class="payment-options" id="payment-options" role="radiogroup" aria-label="Payment method">
+          <label class="payment-option selected">
+            <input type="radio" name="payment_method" value="Cash on Delivery" checked>
+            <span><strong>Cash on Delivery</strong><small>Pay ${formatNPR(total)} in cash when your order arrives.</small></span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment_method" value="Khalti (Demo)">
+            <span><strong>Khalti <span class="badge badge-plain">Demo</span></strong><small>Demo only. No payment is processed.</small></span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="payment_method" value="eSewa (Demo)">
+            <span><strong>eSewa <span class="badge badge-plain">Demo</span></strong><small>Demo only. No payment is processed.</small></span>
+          </label>
         </div>
 
         <button class="btn btn-primary btn-lg btn-block mt-3" id="place-order-btn" type="submit">
           Place Order · ${formatNPR(total)}
         </button>
-        <p class="small muted mt-1" style="text-align:center">By placing the order you agree to pay the amount on delivery.</p>
+        <p class="small muted mt-1" style="text-align:center">Khalti and eSewa demo options do not process a payment or charge you.</p>
         <div class="mt-2"><a class="btn-link" href="cart.html" style="font-size:.88rem">← Back to cart</a></div>
       </form>
 
@@ -113,12 +120,13 @@ async function initCheckout() {
           </div>`).join("")}
         <div class="summary-row mt-2"><span>Subtotal</span><span>${formatNPR(subtotal)}</span></div>
         <div class="summary-row"><span>Delivery charge</span><span>${delivery === 0 ? "FREE" : formatNPR(delivery)}</span></div>
-        <div class="summary-row total"><span>Total to pay</span><span>${formatNPR(total)}</span></div>
+        <div class="summary-row total"><span>Order total</span><span>${formatNPR(total)}</span></div>
         <p class="small muted mt-1">Delivering to: ${escapeHtml(profile.address || profile.city || "your address")}</p>
       </aside>
     </div>`;
 
   $("#checkout-form").addEventListener("submit", placeOrder);
+  bindPaymentOptions();
 }
 
 async function placeOrder(event) {
@@ -135,7 +143,8 @@ async function placeOrder(event) {
     p_city: $("#co-city").value.trim(),
     p_ward: $("#co-ward").value.trim(),
     p_address: $("#co-address").value.trim(),
-    p_notes: $("#co-notes").value.trim()
+    p_notes: $("#co-notes").value.trim(),
+    p_payment_method: $("#checkout-form input[name='payment_method']:checked").value
   };
 
   // ---------- simple validation ----------
@@ -173,7 +182,8 @@ async function placeOrder(event) {
     p_city: payload.p_city,
     p_ward: payload.p_ward,
     p_address: payload.p_address,
-    p_notes: payload.p_notes
+    p_notes: payload.p_notes,
+    p_payment_method: payload.p_payment_method
   });
 
   if (error) {
@@ -187,6 +197,45 @@ async function placeOrder(event) {
 
   // Success! The database function returns the new order id, code and total.
   const order = Array.isArray(data) ? data[0] : data;
+  const receiptFallback = {
+    full_name: payload.p_full_name,
+    phone: payload.p_phone,
+    province: payload.p_province,
+    district: payload.p_district,
+    city: payload.p_city,
+    ward: payload.p_ward,
+    address: payload.p_address,
+    email: currentUser ? currentUser.email : "",
+    order_code: order.order_code,
+    created_at: new Date().toISOString(),
+    subtotal: cart.reduce((sum, item) => sum + Number(item.price) * Number(item.quantity), 0),
+    delivery_fee: Number(order.total) - cart.reduce((sum, item) => sum + Number(item.price) * Number(item.quantity), 0),
+    total: order.total,
+    payment_method: payload.p_payment_method,
+    items: cart.map((item) => ({
+      name: item.name,
+      price: item.price,
+      quantity: item.quantity,
+      measurements: item.measurements || ""
+    }))
+  };
+  let receipt = receiptFallback;
+  try {
+    const { data: savedOrder, error: receiptError } = await supabaseClient
+      .from("orders")
+      .select("*, order_items(*)")
+      .eq("id", order.order_id)
+      .single();
+    if (receiptError) {
+      showToast("Order placed, but the saved receipt details could not be loaded: " + receiptError.message, "error");
+      console.error("Could not load receipt details for confirmed order:", receiptError);
+    } else if (savedOrder) {
+      receipt = savedOrder;
+    }
+  } catch (receiptError) {
+    showToast("Order placed, but the saved receipt details could not be loaded. A receipt was prepared from your cart.", "error");
+    console.error("Could not load receipt details for confirmed order:", receiptError);
+  }
   saveCart([]);
 
   $("#checkout-root").innerHTML = `
@@ -196,14 +245,32 @@ async function placeOrder(event) {
       <h2>Dhanyabad, ${escapeHtml(payload.p_full_name.split(" ")[0])}! Your order is placed.</h2>
       <p class="muted">A confirmation has been saved to your account. Our team will call you on <b>${escapeHtml(payload.p_phone)}</b> to confirm delivery.</p>
       <div class="order-code-box">${escapeHtml(order.order_code)}</div>
-      <div class="summary-row" style="max-width:340px;margin:0 auto"><span>Amount to pay on delivery</span><span><b>${formatNPR(order.total)}</b></span></div>
-      <p class="small muted">Payment method: Cash on Delivery · Delivering to ${escapeHtml(payload.p_city)}, ${escapeHtml(payload.p_district)}, ${escapeHtml(payload.p_province)}</p>
+      <div class="summary-row" style="max-width:340px;margin:0 auto"><span>Order total</span><span><b>${formatNPR(order.total)}</b></span></div>
+      <p class="small muted">Payment method: ${escapeHtml(payload.p_payment_method)}${payload.p_payment_method !== "Cash on Delivery" ? " · Demo only; no charge was made." : ""}<br>Delivering to ${escapeHtml(payload.p_city)}, ${escapeHtml(payload.p_district)}, ${escapeHtml(payload.p_province)}</p>
+      <div class="receipt-actions mt-2">
+        <button class="btn btn-primary" type="button" id="download-receipt">Download receipt</button>
+        <button class="btn btn-outline" type="button" id="print-receipt">Print / Save as PDF</button>
+      </div>
       <div class="flex gap-1 wrap mt-3" style="justify-content:center">
         <a class="btn btn-primary" href="account.html">View My Orders</a>
         <a class="btn btn-outline" href="shop.html">Continue Shopping</a>
       </div>
     </div>`;
+  $("#download-receipt").addEventListener("click", () => downloadOrderReceipt(receipt));
+  $("#print-receipt").addEventListener("click", () => printOrderReceipt(receipt));
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function bindPaymentOptions() {
+  const options = $("#payment-options");
+  if (!options) return;
+  $$("input[name='payment_method']", options).forEach((input) => {
+    input.addEventListener("change", () => {
+      $$(".payment-option", options).forEach((label) => {
+        label.classList.toggle("selected", $("input", label).checked);
+      });
+    });
+  });
 }
 
 document.addEventListener("DOMContentLoaded", initCheckout);

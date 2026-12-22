@@ -43,6 +43,10 @@ function orderCardHTML(order) {
 
       <div class="order-card-body hidden" data-body="${order.id}">
         ${trackHTML(order.status)}
+        <div class="receipt-actions mb-2">
+          <button class="btn btn-sm btn-outline" type="button" data-receipt-download="${order.id}">Download receipt</button>
+          <button class="btn btn-sm btn-outline" type="button" data-receipt-print="${order.id}">Print / Save as PDF</button>
+        </div>
 
         ${items.map((item) => `
           <div class="order-item-row">
@@ -57,7 +61,7 @@ function orderCardHTML(order) {
 
         <div class="summary-row mt-1"><span>Subtotal</span><span>${formatNPR(order.subtotal)}</span></div>
         <div class="summary-row"><span>Delivery</span><span>${Number(order.delivery_fee) === 0 ? "FREE" : formatNPR(order.delivery_fee)}</span></div>
-        <div class="summary-row total"><span>Total (Cash on Delivery)</span><span>${formatNPR(order.total)}</span></div>
+        <div class="summary-row total"><span>Total (${escapeHtml(order.payment_method || "Cash on Delivery")})</span><span>${formatNPR(order.total)}</span></div>
 
         <div class="order-address">
           <b>Delivering to:</b> ${escapeHtml(order.full_name)} · ${escapeHtml(order.phone)}<br>
@@ -165,7 +169,7 @@ function renderAccount(tab) {
         ? `<div class="empty-state">
              <div class="big">📦</div>
              <h3>No orders yet</h3>
-             <p>When you place a Cash on Delivery order, it will show up here so you can track it.</p>
+             <p>When you place an order, it will show up here so you can track it and download its receipt.</p>
              <a class="btn btn-primary" href="shop.html">Start Shopping</a>
            </div>`
         : userOrders.map(orderCardHTML).join("")}
@@ -194,6 +198,19 @@ function bindOrderEvents() {
       const body = $(`[data-body="${btn.dataset.toggleOrder}"]`, root);
       const isHidden = body.classList.toggle("hidden");
       btn.textContent = isHidden ? "View details ▾" : "Hide details ▴";
+    });
+  });
+
+  $$("[data-receipt-download]", root).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const order = userOrders.find((item) => Number(item.id) === Number(btn.dataset.receiptDownload));
+      if (order) downloadOrderReceipt(order);
+    });
+  });
+  $$("[data-receipt-print]", root).forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const order = userOrders.find((item) => Number(item.id) === Number(btn.dataset.receiptPrint));
+      if (order) printOrderReceipt(order);
     });
   });
 

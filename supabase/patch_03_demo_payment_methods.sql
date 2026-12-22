@@ -2,6 +2,9 @@
 -- Run this once on a database created from the previous schema version.
 begin;
 
+alter table public.orders
+  add column if not exists payment_method text not null default 'Cash on Delivery';
+
 drop function if exists public.place_order(jsonb, text, text, text, text, text, text, text, text);
 
 create or replace function public.place_order(

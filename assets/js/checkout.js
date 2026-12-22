@@ -4,6 +4,14 @@
 
 const PROVINCES = ["Koshi", "Madhesh", "Bagmati", "Gandaki", "Lumbini", "Karnali", "Sudurpashchim"];
 
+function getOrderErrorMessage(error) {
+  const message = error?.message || "An unexpected error occurred.";
+  if (error?.code === "PGRST202" && /place_order/i.test(message)) {
+    return "Checkout needs a database update. Ask the site administrator to run supabase/patch_03_demo_payment_methods.sql in the Supabase SQL Editor, then try again.";
+  }
+  return "Could not place your order: " + message;
+}
+
 async function initCheckout() {
   const root = $("#checkout-root");
   const cart = getCart();
@@ -189,7 +197,7 @@ async function placeOrder(event) {
   if (error) {
     btn.disabled = false;
     btn.textContent = "Place Order";
-    errorBox.textContent = "Could not place your order: " + error.message;
+    errorBox.textContent = getOrderErrorMessage(error);
     errorBox.classList.remove("hidden");
     errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
     return;

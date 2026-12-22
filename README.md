@@ -155,10 +155,8 @@ The Supabase project currently linked in `assets/js/config.js` is already set up
 
    Never put the `service_role` / secret key in `config.js` or anywhere in the project.
 
-> **Existing database created with an earlier version of `schema.sql`?**
-> `supabase/patch_01_profile_role.sql` (role protection fix) and `supabase/patch_02_place_order.sql` (fixes a "column reference `order_code` is ambiguous" error when placing an order) are small patches for older database versions. Both have already been applied to the linked project. Fresh installs do **not** need them because `schema.sql` includes both fixes.
->
-> To enable the study-only payment choices on an existing database, run `supabase/patch_03_demo_payment_methods.sql` in the Supabase SQL Editor. It records COD, Khalti (Demo), or eSewa (Demo) on the order; it does not connect to either provider or process a charge. Fresh installs already get this function from `schema.sql`.
+> **Existing database created before the payment-method update?**
+> Run `supabase/patch_03_demo_payment_methods.sql` in the Supabase SQL Editor before checkout. Without it, checkout can show a `place_order` function-not-found error. This patch adds the payment-method column if needed and enables COD, Khalti (Demo), or eSewa (Demo); it does not connect to either provider or process a charge. Fresh installs already get this function from `schema.sql`.
 
 ---
 
